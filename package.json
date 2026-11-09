@@ -1,0 +1,15 @@
+{
+  "name": "nexus-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nexus — a polished full-stack project and operations management SaaS portfolio application.",
+  "workspaces": ["apps/web", "apps/api"],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:web": "npm --workspace apps/web start",
+    "dev:api": "npm --workspace apps/api run dev",
+    "build": "npm run build --workspace apps/api && npm run build --workspace apps/web",
+    "typecheck": "npm run typecheck --workspace apps/api && npm run typecheck --workspace apps/web"
+  },
+  "devDependencies": { "concurrently": "^9.2.1" }
+}
